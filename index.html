@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pharmacy Inventory System</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">
+        <i class="bi bi-capsule-pill me-2"></i>Pharmacy Inventory System
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section py-4">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <h1 class="fw-bold text-success">Manage Medicine Inventory Efficiently</h1>
+          <p class="text-muted mb-0">
+            A responsive and functional Pharmacy Inventory System for tracking medicine stock, monitoring expiration dates, and maintaining organized pharmaceutical records.
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="stats-card shadow-sm">
+            <h5 class="mb-3">Inventory Summary</h5>
+            <div class="row text-center g-3">
+              <div class="col-4">
+                <div class="mini-box bg-light">
+                  <h4 id="totalMedicines">0</h4>
+                  <small>Total</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="mini-box bg-warning-subtle">
+                  <h4 id="lowStockCount">0</h4>
+                  <small>Low Stock</small>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="mini-box bg-danger-subtle">
+                  <h4 id="expiredCount">0</h4>
+                  <small>Expired</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container py-4">
+    <div class="row g-4">
+
+      <!-- Add Medicine Form -->
+      <div class="col-lg-4">
+        <div class="card shadow-sm border-0 h-100">
+          <div class="card-header bg-success text-white">
+            <h5 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Add Medicine</h5>
+          </div>
+          <div class="card-body">
+            <form id="medicineForm">
+              <div class="mb-3">
+                <label class="form-label">Medicine Name</label>
+                <input type="text" id="medicineName" class="form-control" placeholder="e.g. Paracetamol" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Category</label>
+                <select id="medicineCategory" class="form-select" required>
+                  <option value="">Select Category</option>
+                  <option>Tablet</option>
+                  <option>Syrup</option>
+                  <option>Capsule</option>
+                  <option>Injection</option>
+                  <option>Ointment</option>
+                </select>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Quantity</label>
+                <input type="number" id="medicineQuantity" class="form-control" min="1" placeholder="Enter stock quantity" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Price (₱)</label>
+                <input type="number" id="medicinePrice" class="form-control" min="1" step="0.01" placeholder="Enter price" required>
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Expiration Date</label>
+                <input type="date" id="medicineExpiry" class="form-control" required>
+              </div>
+
+              <button type="submit" class="btn btn-success w-100">
+                <i class="bi bi-save me-2"></i>Save Medicine
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory Table -->
+      <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-white">
+            <div class="row g-3 align-items-center">
+              <div class="col-md-6">
+                <h5 class="mb-0 text-success"><i class="bi bi-table me-2"></i>Medicine Inventory</h5>
+              </div>
+              <div class="col-md-6">
+                <div class="row g-2">
+                  <div class="col-7">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search medicine...">
+                  </div>
+                  <div class="col-5">
+                    <select id="filterCategory" class="form-select">
+                      <option value="All">All Categories</option>
+                      <option value="Tablet">Tablet</option>
+                      <option value="Syrup">Syrup</option>
+                      <option value="Capsule">Capsule</option>
+                      <option value="Injection">Injection</option>
+                      <option value="Ointment">Ointment</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle text-center">
+                <thead class="table-success">
+                  <tr>
+                    <th>#</th>
+                    <th>Medicine</th>
+                    <th>Category</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Expiry</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTable">
+                  <!-- Dynamic rows -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white text-center py-3 mt-4">
+    <p class="mb-0">© 2026 Pharmacy Inventory System | by JRJDev</p>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
